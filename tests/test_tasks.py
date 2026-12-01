@@ -1,11 +1,11 @@
-"""Acceptance tests for spec 001: create and list tasks in memory."""
+"""Acceptance tests for spec 001: create and list tasks.
+
+AC-001.4 and AC-001.8 are superseded by AC-002.2 and AC-002.1 (see
+test_keep_tasks_in_postgres.py).
+"""
 
 from __future__ import annotations
 
-import json
-import subprocess
-import sys
-import textwrap
 import uuid
 from datetime import datetime, timedelta
 
@@ -17,19 +17,6 @@ def _ids(client: TestClient) -> list[str]:
     response = client.get("/tasks")
     assert response.status_code == 200
     return [task["id"] for task in response.json()]
-
-
-def _run_fresh_process(code: str) -> object:
-    """Run code in a new Python process (a fresh app, so an empty store); return its JSON."""
-    result = subprocess.run(  # noqa: S603
-        [sys.executable, "-c", textwrap.dedent(code)],
-        capture_output=True,
-        text=True,
-        timeout=120,
-        check=False,
-    )
-    assert result.returncode == 0, result.stderr
-    return json.loads(result.stdout.strip().splitlines()[-1])
 
 
 def test_create_task_with_due_date(client: TestClient) -> None:  # AC-001.1
@@ -71,17 +58,6 @@ def test_list_tasks_oldest_first(client: TestClient) -> None:  # AC-001.3
     assert [t["id"] for t in mine] == [c["id"] for c in created]
     assert mine == created
     assert len(ids) == len(set(ids))
-
-
-def test_list_empty_after_start() -> None:  # AC-001.4
-    code = """
-        from fastapi.testclient import TestClient
-        from taskboard32_api.main import app
-        import json
-        r = TestClient(app).get("/tasks")
-        print(json.dumps({"status": r.status_code, "body": r.json()}))
-    """
-    assert _run_fresh_process(code) == {"status": 200, "body": []}
 
 
 @pytest.mark.parametrize(
@@ -127,22 +103,6 @@ def test_title_is_trimmed(client: TestClient) -> None:  # AC-001.7
     assert response.json()["title"] == "Buy milk"
     listed = {t["id"]: t for t in client.get("/tasks").json()}
     assert listed[response.json()["id"]]["title"] == "Buy milk"
-
-
-def test_restart_empties_store() -> None:  # AC-001.8
-    code = """
-        from fastapi.testclient import TestClient
-        from taskboard32_api.main import app
-        import json
-        c = TestClient(app)
-        before = c.get("/tasks")
-        post = c.post("/tasks", json={"title": "gone after restart"})
-        after = c.get("/tasks")
-        print(json.dumps([before.status_code, before.json(), post.status_code, len(after.json())]))
-    """
-    # each new process starts empty, creates one task and sees exactly that one
-    assert _run_fresh_process(code) == [200, [], 201, 1]
-    assert _run_fresh_process(code) == [200, [], 201, 1]
 
 
 @pytest.mark.smoke
