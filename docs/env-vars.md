@@ -9,6 +9,13 @@ Configuration is read exclusively from environment variables. Defaults below are
 | `PORT` | `8080` | HTTP port the service listens on. |
 | `LOG_LEVEL` | `INFO` | Logging level. One of `DEBUG`, `INFO`, `WARNING`, `ERROR`. |
 
+## Storage
+
+| Variable | Default | Description |
+|---|---|---|
+| `DATABASE_URL` | _(unset)_ | Postgres connection URL, `postgresql://user:pass@host:port/db`. Provided by the gitops entry from Secret `taskboard32-postgres-app`. Read when the store first opens its pool. When it is unset, `/tasks` answers 503 and `/ready` answers 503. |
+| `TEST_DATABASE_URL` | _(unset)_ | Tests only. Use this existing Postgres instead of starting a container with testcontainers (for runners without Docker). |
+
 ## Observability
 
 | Variable | Default | Description |
