@@ -1,14 +1,12 @@
-"""Tasks: models, in-memory store and router."""
+"""Tasks: models and router (storage lives in storage.py)."""
 
 from __future__ import annotations
 
 import re
-import threading
-import uuid
-from datetime import UTC, date, datetime
+from datetime import date, datetime
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel, Field, field_validator
 
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -43,41 +41,19 @@ class Task(BaseModel):
     created_at: datetime
 
 
-class TaskStore:
-    """Thread-safe in-memory task store; contents are lost on restart."""
-
-    def __init__(self) -> None:
-        self._lock = threading.Lock()
-        self._tasks: list[Task] = []
-
-    def add(self, title: str, due_date: date | None) -> Task:
-        task = Task(
-            id=str(uuid.uuid4()),
-            title=title,
-            due_date=due_date,
-            created_at=datetime.now(UTC),
-        )
-        with self._lock:
-            self._tasks.append(task)
-        return task
-
-    def list(self) -> list[Task]:
-        with self._lock:
-            return list(self._tasks)
-
-
-store = TaskStore()
 router = APIRouter(prefix="/tasks", tags=["tasks"])
 
 
 @router.post("", status_code=201)
-def create_task(payload: TaskCreate) -> Task:
+def create_task(payload: TaskCreate, request: Request) -> Task:
     """Create a task."""
     due = date.fromisoformat(payload.due_date) if payload.due_date else None
-    return store.add(payload.title, due)
+    task: Task = request.app.state.task_store.add(payload.title, due)
+    return task
 
 
 @router.get("")
-def list_tasks() -> list[Task]:
+def list_tasks(request: Request) -> list[Task]:
     """List tasks, oldest first."""
-    return store.list()
+    tasks: list[Task] = request.app.state.task_store.list()
+    return tasks

@@ -23,11 +23,11 @@ As an API client, I want to list all tasks created so far, so that I can see wha
 - **AC-001.1** Given a running service, when a client sends `POST /tasks` with the JSON body `{"title": "Write report", "due_date": "2026-12-24"}`, then the response is `201` with a JSON object holding `id` (a non-empty string), `title` `"Write report"`, `due_date` `"2026-12-24"` and `created_at` (an ISO 8601 UTC timestamp). (smoke)
 - **AC-001.2** Given a running service, when a client sends `POST /tasks` with the body `{"title": "Call Alice"}` (no `due_date`) or with `"due_date": null`, then the response is `201` and the task's `due_date` is `null`.
 - **AC-001.3** Given tasks were created, when a client sends `GET /tasks`, then the response is `200` with a JSON array of every created task, each with the same `id`, `title`, `due_date` and `created_at` as returned on creation, ordered oldest first. (smoke)
-- **AC-001.4** Given no task was created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
+- ~~**AC-001.4**~~ superseded by AC-002.2 on 2026-12-01: Given no task was created since the service started, when a client sends `GET /tasks`, then the response is `200` with an empty JSON array `[]`.
 - **AC-001.5** Given a `POST /tasks` whose `title` is missing, not a string, empty, only whitespace, or longer than 200 characters after trimming, when it is sent, then the response is `422` with an error naming the field `title`, and `GET /tasks` does not contain a new task.
 - **AC-001.6** Given a `POST /tasks` whose `due_date` is not a calendar date in the form `YYYY-MM-DD` (for example `"24.12.2026"`, `"2026-02-30"` or `"2026-12-24T10:00:00Z"`), when it is sent, then the response is `422` with an error naming the field `due_date`, and no task is created.
 - **AC-001.7** Given a title with leading or trailing whitespace such as `"  Buy milk  "`, when the task is created, then the stored and returned `title` is `"Buy milk"`.
-- **AC-001.8** Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`, because tasks are kept in memory only.
+- ~~**AC-001.8**~~ superseded by AC-002.1 on 2026-12-01: Given tasks were created, when the service restarts, then `GET /tasks` returns `[]`, because tasks are kept in memory only.
 
 ## Non-goals
 
@@ -64,3 +64,5 @@ As an API client, I want to list all tasks created so far, so that I can see wha
 - 2026-12-01 approved
 - 2026-12-01 building
 - 2026-12-01 done
+- 2026-12-01 AC-001.8 superseded by AC-002.1
+- 2026-12-01 AC-001.4 superseded by AC-002.2

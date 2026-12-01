@@ -1,0 +1,59 @@
+{
+  "commit": "4e196637f93527df241202c88347a4ad523a8780",
+  "errors": {
+    "body": {
+      "field": "loc",
+      "list": "detail",
+      "message": "msg",
+      "rule": "type"
+    },
+    "status": 422,
+    "unlisted": {
+      "message": "The task could not be saved. Please try again."
+    }
+  },
+  "gitops_app": "ika100-demo/taskboard32-gitops",
+  "plan_id": "001-persistent-tasks-and-web-task-board",
+  "repo": "taskboard32-api",
+  "rules": [
+    {
+      "consumers": [
+        "taskboard32-web"
+      ],
+      "endpoint": "POST /tasks",
+      "field": "title",
+      "id": "missing",
+      "kind": "required",
+      "provider": "taskboard32-api",
+      "role": "provider",
+      "status": 422,
+      "value": true
+    },
+    {
+      "consumers": [
+        "taskboard32-web"
+      ],
+      "endpoint": "POST /tasks",
+      "field": "title",
+      "id": "string_too_long",
+      "kind": "max_length",
+      "provider": "taskboard32-api",
+      "role": "provider",
+      "status": 422,
+      "value": 200
+    },
+    {
+      "consumers": [
+        "taskboard32-web"
+      ],
+      "endpoint": "POST /tasks",
+      "field": "title",
+      "id": "string_too_short",
+      "kind": "min_length",
+      "provider": "taskboard32-api",
+      "role": "provider",
+      "status": 422,
+      "value": 1
+    }
+  ]
+}
