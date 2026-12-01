@@ -95,7 +95,11 @@ def database_url() -> Iterator[str]:
 @pytest.fixture()
 def empty_database_url(database_url: str) -> str:
     """A fresh, empty database on the session server."""
+    # The service comes first: without create_app the missing behaviour shows
+    # before the environment (psycopg) does.
     import psycopg
+
+    from taskboard32_api.main import create_app  # noqa: F401
 
     name = f"t_{uuid.uuid4().hex}"
     with psycopg.connect(database_url, autocommit=True) as conn:
