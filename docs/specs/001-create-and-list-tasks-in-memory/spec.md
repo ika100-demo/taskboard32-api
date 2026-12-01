@@ -1,7 +1,7 @@
 ---
 spec_id: 001-create-and-list-tasks-in-memory
 title: Create and list tasks in memory
-status: approved
+status: building
 priority: P1
 shape: service-python
 ---
@@ -62,3 +62,4 @@ As an API client, I want to list all tasks created so far, so that I can see wha
 - 2026-12-01 priority P1 proposed: P1: normal bug or feature
 - 2026-12-01 amended: access question answered (no authentication, any caller may create and list tasks), folded into Non-goals
 - 2026-12-01 approved
+- 2026-12-01 building
