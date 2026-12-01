@@ -1,7 +1,7 @@
 ---
 spec_id: 002-keep-tasks-in-postgres
 title: Keep tasks in Postgres
-status: approved
+status: building
 priority: P1
 shape: service-python
 parent: ika100-demo/taskboard32-gitops:001-persistent-tasks-and-web-task-board
@@ -148,3 +148,4 @@ Tests run against a real Postgres (testcontainers or a devbox service), not a mo
 
 - 2026-12-01 created from the system plan, with its criteria (spec 147)
 - 2026-12-01 approved
+- 2026-12-01 building
