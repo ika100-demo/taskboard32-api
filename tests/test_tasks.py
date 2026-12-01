@@ -1,7 +1,7 @@
 """Acceptance tests for spec 001: create and list tasks.
 
-AC-001.4 and AC-001.8 are superseded by AC-002.2 and AC-002.1 (see
-test_keep_tasks_in_postgres.py).
+The empty-start and restart criteria of spec 001 are superseded by spec 002
+(see test_keep_tasks_in_postgres.py).
 """
 
 from __future__ import annotations
