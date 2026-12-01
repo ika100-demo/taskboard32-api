@@ -63,6 +63,13 @@ def database_url() -> Iterator[str]:
     if external:
         url = _plain_url(external)
     else:
+        try:
+            import testcontainers.postgres  # noqa: F401
+        except ImportError:
+            # Dependencies not added yet (before t1): older tests must not
+            # break; tests that need the database fail on their own.
+            yield ""
+            return
         container = _new_container()
         try:
             container.start()
